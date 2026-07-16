@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AdBuy - Trusted Fashion Shopping Marketplace connecting customers with verified local fashion sellers in India." />
+  <title>AdBuy – Fashion Video Shopping Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <!-- ───────────── SPLASH SCREEN ───────────── -->
+  <div id="splash-screen" class="splash">
+    <div class="splash-logo">
+      <div class="splash-icon">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="18" fill="url(#grad1)"/>
+          <path d="M20 22h8l4 12 4-8h8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="40" r="6" fill="white" opacity="0.9"/>
+          <polygon points="42,37.5 42,42.5 47,40" fill="#0ea5e9"/>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0ea5e9"/>
+              <stop offset="1" stop-color="#0369a1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="splash-title">AdBuy</h1>
+      <p class="splash-tagline">Shop. Watch. Trust.</p>
+    </div>
+    <div class="splash-loader">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ───────────── MAIN APP (CUSTOMER) ───────────── -->
+  <div id="app" class="app hidden">
+
+    <!-- TOP NAV BAR -->
+    <nav class="top-nav" id="top-nav">
+      <div class="nav-brand" onclick="navigate('home')">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="url(#navgrad)"/>
+            <path d="M18 20h10l4 14 4-9h10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="44" cy="42" r="7" fill="white" opacity="0.9"/>
+            <polygon points="41.5,38.5 41.5,45.5 48,42" fill="#0ea5e9"/>
+            <defs>
+              <linearGradient id="navgrad" x1="0" y1="0" x2="64" y2="64">
+                <stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">AdBuy</span>
+      </div>
+      <div class="nav-search" id="nav-search">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="Search fashion, brands, sellers…" id="search-input" />
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="navigate('cart')" id="cart-btn" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="badge" id="cart-count">3</span>
+        </button>
+        <button class="nav-btn nav-avatar" onclick="navigate('profile')" aria-label="Profile">
+          <span>R</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- PAGES CONTAINER -->
+    <div class="pages-container">
+
+      <!-- ══════════ PAGE: HOME FEED ══════════ -->
+      <div class="page active" id="page-home">
+        <div class="home-layout">
+
+          <!-- CATEGORIES STRIP -->
+          <div class="categories-strip">
+            <button class="cat-pill active" onclick="filterCategory(this, 'all')">✨ All</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'women')">👗 Women</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'men')">👔 Men</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'kids')">🧸 Kids</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'ethnic')">🪷 Ethnic</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'footwear')">👠 Footwear</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'accessories')">💍 Accessories</button>
+            <button class="cat-pill" onclick="filterCategory(this, 'bags')">👜 Bags</button>
+          </div>
+
+          <!-- HERO BANNER -->
+          <div class="hero-banner">
+            <img src="assets/images/banner.png" alt="New Summer Collection 2026" class="hero-img" />
+            <div class="hero-overlay">
+              <div class="hero-content">
+                <span class="hero-badge">🔥 New Arrivals</span>
+                <h2 class="hero-title">Summer Collection 2026</h2>
+                <p class="hero-sub">Verified local sellers • Best prices guaranteed</p>
+                <button class="btn-primary" onclick="navigate('shop')">Shop Now →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO FEED SECTION -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">🎬 Trending Videos</h2>
+              <button class="see-all" onclick="navigate('feed')">See All</button>
+            </div>
+            <div class="video-feed-row">
+              <div class="video-card" onclick="openVideoFeed(0)">
+                <div class="video-thumb" style="background: linear-gradient(145deg,#0ea5e9,#7c3aed)">
+                  <img src="assets/images/product1.png" alt="Video 1" class="video-thumb-img"/>
+                  <div class="video-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+                  </div>
+                  <div class="video-meta">
+                    <span class="video-seller">@StyleByPriya</span>
+                    <span class="video-views">12.4K views</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p class="video-title">Summer Kurta Set – ₹899</p>
+                  <button class="btn-small" onclick="event.stopPropagation();addToCart()">+ Add</button>
+                </div>
+              </div>
+              <div class="video-card" onclick="openVideoFeed(1)">
+                <div class="video-thumb" style="background: linear-gradient(145deg,#f59e0b,#ef4444)">
+                  <img src="assets/images/product2.png" alt="Video 2" class="video-thumb-img"/>
+                  <div class="video-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+                  </div>
+                  <div class="video-meta">
+                    <span class="video-seller">@EthnicMan</span>
+                    <span class="video-views">8.2K views</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p class="video-title">Bandhgala Jacket – ₹2,499</p>
+                  <button class="btn-small" onclick="event.stopPropagation();addToCart()">+ Add</button>
+                </div>
+              </div>
+              <div class="video-card" onclick="openVideoFeed(2)">
+                <div class="video-thumb" style="background: linear-gradient(145deg,#10b981,#0ea5e9)">
+                  <img src="assets/images/product4.png" alt="Video 3" class="video-thumb-img"/>
+                  <div class="video-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+                  </div>
+                  <div class="video-meta">
+                    <span class="video-seller">@BridalKurti</span>
+                    <span class="video-views">24.1K views</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p class="video-title">Bridal Lehenga – ₹5,999</p>
+                  <button class="btn-small" onclick="event.stopPropagation();addToCart()">+ Add</button>
+                </div>
+              </div>
+              <div class="video-card" onclick="openVideoFeed(3)">
+                <div class="video-thumb" style="background: linear-gradient(145deg,#ec4899,#8b5cf6)">
+                  <img src="assets/images/product3.png" alt="Video 4" class="video-thumb-img"/>
+                  <div class="video-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+                  </div>
+                  <div class="video-meta">
+                    <span class="video-seller">@AccessoriesHub</span>
+                    <span class="video-views">5.8K views</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p class="video-title">Embroidered Bag – ₹1,299</p>
+                  <button class="btn-small" onclick="event.stopPropagation();addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TOP SELLERS -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">⭐ Verified Sellers</h2>
+              <button class="see-all" onclick="navigate('sellers')">See All</button>
+            </div>
+            <div class="sellers-row">
+              <div class="seller-chip" onclick="navigate('sellerDetail')">
+                <img src="assets/images/seller.png" alt="StyleByPriya" class="seller-avatar"/>
+                <span class="seller-chip-name">StyleByPriya</span>
+                <span class="seller-chip-badge">✓</span>
+              </div>
+              <div class="seller-chip" onclick="navigate('sellerDetail')">
+                <div class="seller-avatar-placeholder" style="background:#7c3aed">EM</div>
+                <span class="seller-chip-name">EthnicMan</span>
+                <span class="seller-chip-badge">✓</span>
+              </div>
+              <div class="seller-chip" onclick="navigate('sellerDetail')">
+                <div class="seller-avatar-placeholder" style="background:#f59e0b">BK</div>
+                <span class="seller-chip-name">BridalKurti</span>
+                <span class="seller-chip-badge">✓</span>
+              </div>
+              <div class="seller-chip" onclick="navigate('sellerDetail')">
+                <div class="seller-avatar-placeholder" style="background:#10b981">AH</div>
+                <span class="seller-chip-name">AccessoriesHub</span>
+                <span class="seller-chip-badge">✓</span>
+              </div>
+              <div class="seller-chip" onclick="navigate('sellerDetail')">
+                <div class="seller-avatar-placeholder" style="background:#ec4899">SF</div>
+                <span class="seller-chip-name">SilkFashions</span>
+                <span class="seller-chip-badge">✓</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRENDING PRODUCTS -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">🛍️ Trending Now</h2>
+              <button class="see-all" onclick="navigate('shop')">See All</button>
+            </div>
+            <div class="products-grid">
+              <div class="product-card" onclick="navigate('productDetail')">
+                <div class="product-img-wrap">
+                  <img src="assets/images/product1.png" alt="Summer Kurta Set" class="product-img"/>
+                  <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="product-tag">New</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-seller">@StyleByPriya ✓</p>
+                  <h3 class="product-name">Summer Kurta Set</h3>
+                  <div class="product-price-row">
+                    <span class="product-price">₹899</span>
+                    <span class="product-mrp">₹1,499</span>
+                    <span class="product-discount">40% off</span>
+                  </div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★☆</span>
+                    <span class="review-count">(124)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card" onclick="navigate('productDetail')">
+                <div class="product-img-wrap">
+                  <img src="assets/images/product2.png" alt="Bandhgala Jacket" class="product-img"/>
+                  <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="product-tag" style="background:#7c3aed">Sale</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-seller">@EthnicMan ✓</p>
+                  <h3 class="product-name">Bandhgala Jacket</h3>
+                  <div class="product-price-row">
+                    <span class="product-price">₹2,499</span>
+                    <span class="product-mrp">₹3,999</span>
+                    <span class="product-discount">37% off</span>
+                  </div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="review-count">(89)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card" onclick="navigate('productDetail')">
+                <div class="product-img-wrap">
+                  <img src="assets/images/product4.png" alt="Bridal Lehenga" class="product-img"/>
+                  <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <span class="product-tag" style="background:#ef4444">Hot</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-seller">@BridalKurti ✓</p>
+                  <h3 class="product-name">Bridal Lehenga Choli</h3>
+                  <div class="product-price-row">
+                    <span class="product-price">₹5,999</span>
+                    <span class="product-mrp">₹9,500</span>
+                    <span class="product-discount">37% off</span>
+                  </div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="review-count">(256)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card" onclick="navigate('productDetail')">
+                <div class="product-img-wrap">
+                  <img src="assets/images/product3.png" alt="Embroidered Bag" class="product-img"/>
+                  <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                </div>
+                <div class="product-info">
+                  <p class="product-seller">@AccessoriesHub ✓</p>
+                  <h3 class="product-name">Embroidered Handbag</h3>
+                  <div class="product-price-row">
+                    <span class="product-price">₹1,299</span>
+                    <span class="product-mrp">₹2,199</span>
+                    <span class="product-discount">41% off</span>
+                  </div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★☆</span>
+                    <span class="review-count">(67)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- ══════════ PAGE: VIDEO FEED (Full Screen) ══════════ -->
+      <div class="page" id="page-feed">
+        <div class="feed-container">
+          <div class="feed-item active-feed-item">
+            <img src="assets/images/product1.png" alt="Feed Item" class="feed-bg-img"/>
+            <div class="feed-overlay">
+              <div class="feed-right-actions">
+                <div class="feed-action-btn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span>248</span>
+                </div>
+                <div class="feed-action-btn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>42</span>
+                </div>
+                <div class="feed-action-btn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span>Share</span>
+                </div>
+                <div class="feed-action-btn" onclick="navigate('sellerDetail')">
+                  <img src="assets/images/seller.png" alt="Seller" class="feed-seller-avatar"/>
+                  <span>Follow</span>
+                </div>
+              </div>
+              <div class="feed-bottom">
+                <div class="feed-seller-info">
+                  <img src="assets/images/seller.png" alt="Seller" class="feed-seller-icon"/>
+                  <span class="feed-seller-name">@StyleByPriya</span>
+                  <span class="feed-verified">✓ Verified</span>
+                </div>
+                <p class="feed-description">✨ New Summer Kurta Set – perfect for any occasion! Breathable fabric, stunning embroidery. DM for custom sizes.</p>
+                <div class="feed-product-strip" onclick="navigate('productDetail')">
+                  <img src="assets/images/product1.png" alt="Product" class="feed-product-thumb"/>
+                  <div class="feed-product-info">
+                    <span class="feed-product-name">Summer Kurta Set</span>
+                    <span class="feed-product-price">₹899 <s>₹1,499</s></span>
+                  </div>
+                  <button class="btn-primary btn-sm" onclick="event.stopPropagation();addToCart()">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ PAGE: SHOP ══════════ -->
+      <div class="page" id="page-shop">
+        <div class="shop-header">
+          <h1 class="page-title">Discover Fashion</h1>
+          <div class="filter-row">
+            <button class="filter-btn active-filter">All</button>
+            <button class="filter-btn">Women</button>
+            <button class="filter-btn">Men</button>
+            <button class="filter-btn">Kids</button>
+            <button class="filter-btn">Ethnic</button>
+          </div>
+          <div class="sort-row">
+            <span class="sort-label">Sort by:</span>
+            <select class="sort-select" id="sort-select">
+              <option>Trending</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest</option>
+              <option>Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid shop-grid">
+          <div class="product-card" onclick="navigate('productDetail')">
+            <div class="product-img-wrap">
+              <img src="assets/images/product1.png" alt="Summer Kurta Set" class="product-img"/>
+              <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <span class="product-tag">New</span>
+            </div>
+            <div class="product-info">
+              <p class="product-seller">@StyleByPriya ✓</p>
+              <h3 class="product-name">Summer Kurta Set</h3>
+              <div class="product-price-row"><span class="product-price">₹899</span><span class="product-mrp">₹1,499</span><span class="product-discount">40% off</span></div>
+            </div>
+          </div>
+          <div class="product-card" onclick="navigate('productDetail')">
+            <div class="product-img-wrap">
+              <img src="assets/images/product2.png" alt="Bandhgala" class="product-img"/>
+              <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-seller">@EthnicMan ✓</p>
+              <h3 class="product-name">Bandhgala Jacket</h3>
+              <div class="product-price-row"><span class="product-price">₹2,499</span><span class="product-mrp">₹3,999</span><span class="product-discount">37% off</span></div>
+            </div>
+          </div>
+          <div class="product-card" onclick="navigate('productDetail')">
+            <div class="product-img-wrap">
+              <img src="assets/images/product4.png" alt="Lehenga" class="product-img"/>
+              <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <span class="product-tag" style="background:#ef4444">Hot</span>
+            </div>
+            <div class="product-info">
+              <p class="product-seller">@BridalKurti ✓</p>
+              <h3 class="product-name">Bridal Lehenga</h3>
+              <div class="product-price-row"><span class="product-price">₹5,999</span><span class="product-mrp">₹9,500</span><span class="product-discount">37% off</span></div>
+            </div>
+          </div>
+          <div class="product-card" onclick="navigate('productDetail')">
+            <div class="product-img-wrap">
+              <img src="assets/images/product3.png" alt="Handbag" class="product-img"/>
+              <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this)" aria-label="Wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-seller">@AccessoriesHub ✓</p>
+              <h3 class="product-name">Embroidered Handbag</h3>
+              <div class="product-price-row"><span class="product-price">₹1,299</span><span class="product-mrp">₹2,199</span><span class="product-discount">41% off</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ PAGE: PRODUCT DETAIL ══════════ -->
+      <div class="page" id="page-productDetail">
+        <div class="detail-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="detail-header-title">Product Details</span>
+          <button class="wishlist-btn-header" onclick="toggleWishlist(this)" aria-label="Save">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="detail-content">
+          <div class="detail-img-gallery">
+            <div class="detail-main-img">
+              <img src="assets/images/product1.png" alt="Product" id="detail-main-img" class="detail-img"/>
+            </div>
+            <div class="detail-thumbs">
+              <img src="assets/images/product1.png" alt="Thumb1" class="detail-thumb active-thumb" onclick="changeDetailImg(this.src)"/>
+              <img src="assets/images/product2.png" alt="Thumb2" class="detail-thumb" onclick="changeDetailImg(this.src)"/>
+              <img src="assets/images/product4.png" alt="Thumb3" class="detail-thumb" onclick="changeDetailImg(this.src)"/>
+            </div>
+          </div>
+          <div class="detail-info">
+            <div class="detail-seller-strip" onclick="navigate('sellerDetail')">
+              <img src="assets/images/seller.png" alt="Seller" class="detail-seller-icon"/>
+              <div class="detail-seller-text">
+                <span class="detail-seller-name">@StyleByPriya</span>
+                <span class="detail-seller-sub">✓ Verified Seller • Mumbai</span>
+              </div>
+              <button class="btn-follow">Follow</button>
+            </div>
+            <h1 class="detail-product-name">Summer Kurta Set – Cotton Blend</h1>
+            <div class="detail-price-row">
+              <span class="detail-price">₹899</span>
+              <span class="detail-mrp">₹1,499</span>
+              <span class="detail-off-badge">40% OFF</span>
+            </div>
+            <div class="detail-rating-row">
+              <span class="stars">★★★★☆</span>
+              <span class="detail-rating-count">4.2 (124 reviews)</span>
+            </div>
+            <div class="detail-section">
+              <h3 class="detail-label">Select Size</h3>
+              <div class="size-options">
+                <button class="size-btn">XS</button>
+                <button class="size-btn active-size">S</button>
+                <button class="size-btn">M</button>
+                <button class="size-btn">L</button>
+                <button class="size-btn">XL</button>
+                <button class="size-btn">XXL</button>
+              </div>
+            </div>
+            <div class="detail-section">
+              <h3 class="detail-label">Select Color</h3>
+              <div class="color-options">
+                <button class="color-btn active-color" style="background:#6ee7b7" title="Mint Green"></button>
+                <button class="color-btn" style="background:#93c5fd" title="Sky Blue"></button>
+                <button class="color-btn" style="background:#fca5a5" title="Coral Pink"></button>
+                <button class="color-btn" style="background:#fde68a" title="Yellow"></button>
+              </div>
+            </div>
+            <div class="detail-delivery">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Free delivery • Estimated 3-5 days</span>
+            </div>
+            <div class="detail-actions">
+              <button class="btn-add-cart" onclick="addToCart();showToast('Added to cart!')">Add to Cart</button>
+              <button class="btn-buy-now" onclick="navigate('checkout')">Buy Now</button>
+            </div>
+            <div class="detail-description">
+              <h3 class="detail-label">Description</h3>
+              <p class="detail-desc-text">Beautiful cotton blend kurta set perfect for casual and festive occasions. Features hand-embroidered neckline and hemline. Comfortable fit with breathable fabric ideal for Indian summers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ PAGE: CART ══════════ -->
+      <div class="page" id="page-cart">
+        <div class="detail-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="detail-header-title">My Cart</span>
+          <span class="cart-item-count">3 items</span>
+        </div>
+        <div class="cart-content">
+          <div class="cart-items">
+            <div class="cart-item">
+              <img src="assets/images/product1.png" alt="Product" class="cart-item-img"/>
+              <div class="cart-item-details">
+                <p class="cart-item-seller">@StyleByPriya ✓</p>
+                <h4 class="cart-item-name">Summer Kurta Set</h4>
+                <p class="cart-item-meta">Size: S | Color: Mint</p>
+                <div class="cart-item-price-row">
+                  <span class="cart-item-price">₹899</span>
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                    <span class="qty-val">1</span>
+                    <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                  </div>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="removeCartItem(this)" aria-label="Remove">✕</button>
+            </div>
+            <div class="cart-item">
+              <img src="assets/images/product2.png" alt="Product" class="cart-item-img"/>
+              <div class="cart-item-details">
+                <p class="cart-item-seller">@EthnicMan ✓</p>
+                <h4 class="cart-item-name">Bandhgala Jacket</h4>
+                <p class="cart-item-meta">Size: M | Color: Royal Blue</p>
+                <div class="cart-item-price-row">
+                  <span class="cart-item-price">₹2,499</span>
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                    <span class="qty-val">1</span>
+                    <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                  </div>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="removeCartItem(this)" aria-label="Remove">✕</button>
+            </div>
+            <div class="cart-item">
+              <img src="assets/images/product3.png" alt="Product" class="cart-item-img"/>
+              <div class="cart-item-details">
+                <p class="cart-item-seller">@AccessoriesHub ✓</p>
+                <h4 class="cart-item-name">Embroidered Handbag</h4>
+                <p class="cart-item-meta">Color: Multicolor</p>
+                <div class="cart-item-price-row">
+                  <span class="cart-item-price">₹1,299</span>
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                    <span class="qty-val">1</span>
+                    <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+                  </div>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="removeCartItem(this)" aria-label="Remove">✕</button>
+            </div>
+          </div>
+
+          <div class="cart-coupon">
+            <input type="text" placeholder="Enter coupon code" class="coupon-input" id="coupon-input"/>
+            <button class="btn-apply" onclick="applyCoupon()">Apply</button>
+          </div>
+
+          <div class="cart-summary">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-row"><span>Subtotal (3 items)</span><span>₹4,697</span></div>
+            <div class="summary-row"><span>Delivery</span><span class="free-tag">FREE</span></div>
+            <div class="summary-row"><span>Discount</span><span class="discount-tag">- ₹500</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row"><span>Total</span><span>₹4,197</span></div>
+            <p class="savings-note">🎉 You save ₹500 on this order!</p>
+          </div>
+
+          <button class="btn-checkout" onclick="navigate('checkout')">Proceed to Checkout →</button>
+        </div>
+      </div>
+
+      <!-- ══════════ PAGE: CHECKOUT ══════════ -->
+      <div class="page" id="page-checkout">
+        <div class="detail-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="detail-header-title">Checkout</span>
+        </div>
+        <div class="checkout-content">
+          <div class="checkout-steps">
+            <div class="step active-step"><span class="step-num">1</span><span class="step-label">Address</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">Payment</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">Confirm</span></div>
+          </div>
+          <div class="checkout-section">
+            <h3 class="checkout-section-title">Delivery Address</h3>
+            <div class="address-card selected-address">
+              <div class="address-tag">Home</div>
+              <p class="address-name">Ramchandra Gautam</p>
+              <p class="address-line">123, Shivaji Nagar, Near Central Park</p>
+              <p class="address-line">Mumbai - 400001, Maharashtra</p>
+              <p class="address-phone">📞 +91 98765 43210</p>
+              <button class="btn-change">Change</button>
+            </div>
+          </div>
+          <div class="checkout-section">
+            <h3 class="checkout-section-title">Payment Method</h3>
+            <div class="payment-options">
+              <label class="payment-option selected-payment">
+                <input type="radio" name="payment" value="upi" checked/>
+                <div class="payment-option-content">
+                  <span class="payment-icon">📱</span>
+                  <div>
+                    <span class="payment-title">UPI</span>
+                    <span class="payment-sub">Pay via Razorpay</span>
+                  </div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card"/>
+                <div class="payment-option-content">
+                  <span class="payment-icon">💳</span>
+                  <div>
+                    <span class="payment-title">Credit / Debit Card</span>
+                    <span class="payment-sub">Visa, Mastercard, RuPay</span>
+                  </div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod"/>
+                <div class="payment-option-content">
+                  <span class="payment-icon">💵</span>
+                  <div>
+                    <span class="payment-title">Cash on Delivery</span>
+                    <span class="payment-sub">Pay when delivered</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="checkout-summary-mini">
+            <div class="summary-row"><span>Total Amount</span><span class="total-amount">₹4,197</span></div>
+          </div>
+          <button class="btn-place-order" onclick="placeOrder()">Place Order – ₹4,197</button>
+        </div>
+      </div>
+
+      <!-- ══════════ PAGE: SELLER DETAIL ══════════ -->
+      <div class="page" id="page-sellerDetail">
+        <div class="seller-detail-hero">
+          <button class="back-btn back-btn-white" onclick="goBack()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <img src="assets/images/seller.png" alt="Seller" class="seller-detail-bg"/>
+          <div class="seller-detail-overlay">
+            <div class="seller-detail-info">
+              <img src="assets/images/seller.png" alt="StyleByPriya" class="seller-detail-avatar"/>
+              <div>
+                <h2 class="seller-detail-name">StyleByPriya</h2>
+                <p class="seller-detail-location">📍 Mumbai, Maharashtra · ✓ Verified</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="seller-stats-row">
+          <div class="seller-stat"><span class="stat-value">248</span><span class="stat-label">Products</span></div>
+          <div class="seller-stat"><span class="stat-value">12.4K</span><span class="stat-label">Followers</span></div>
+          <div class="seller-stat"><span class="stat-value">4.8 ★</span><span class="stat-label">Rating</span></div>
+          <div class="seller-stat"><span class="stat-value">2.1K</span><span class="stat-label">Orders</span></div>
+        </div>
+        <div class="seller-action-row">
+          <button class="btn-primary btn-follow-seller" onclick="toggleFollow(this)">Follow</button>
+          <button class="btn-outline">WhatsApp</button>
+        </div>
+        <div class="seller-tab-row">
+          <button class="seller-tab active-seller-tab">Products</button>
+          <button class="seller-tab">Videos</button>
+          <button class="seller-tab">Reviews</button>
+        </div>
+        <div class="products-grid" style="padding:12px 16px;">
+          <div class="product-card" onclick="navigate('productDetail')">
+            <div class="product-img-wrap">
+              <img src="assets/images/product1.png" alt="Product" class="product-img"/>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Summer Kurta Set</h3>
+              <div class="product-price-row"><span class="product-price">₹899</span><span class="product-mrp">₹1,499</span></div>
+            </div>
+          </div>
+          <div class="product-card" onclick="navigate('productDetail')">
+            <div class="product-img-wrap">
+              <img src="assets/images/product4.png" alt="Product" class="product-img"/>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Bridal Lehenga</h3>
+              <div class="product-price-row"><span class="product-price">₹5,999</span><span class="product-mrp">₹9,500</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ══════════ PAGE: PROFILE ══════════ -->
+      <div class="page" id="page-profile">
+        <div class="profile-hero">
+          <div class="profile-bg"></div>
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar">RG</div>
+            <div class="profile-verified-badge">✓</div>
+          </div>
+          <h2 class="profile-name">Ramchandra Gautam</h2>
+          <p class="profile-phone">+91 98765 43210</p>
+        </div>
+        <div class="profile-stats-row">
+          <div class="profile-stat"><span>12</span><label>Orders</label></div>
+          <div class="profile-stat"><span>5</span><label>Wishlist</label></div>
+          <div class="profile-stat"><span>3</span><label>Following</label></div>
+        </div>
+        <div class="profile-menu">
+          <div class="profile-menu-item" onclick="navigate('orders')">
+            <span class="pmenu-icon">📦</span>
+            <span class="pmenu-label">My Orders</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="profile-menu-item" onclick="showToast('Wishlist loading...')">
+            <span class="pmenu-icon">❤️</span>
+            <span class="pmenu-label">Wishlist</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="profile-menu-item" onclick="showToast('Address book loading...')">
+            <span class="pmenu-icon">📍</span>
+            <span class="pmenu-label">Saved Addresses</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+
+          <div class="profile-menu-item" onclick="showToast('Notifications page loading...')">
+            <span class="pmenu-icon">🔔</span>
+            <span class="pmenu-label">Notifications</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="profile-menu-item" onclick="showToast('Help & Support loading...')">
+            <span class="pmenu-icon">💬</span>
+            <span class="pmenu-label">Help & Support</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="profile-menu-item logout-item" onclick="logoutUser()">
+            <span class="pmenu-icon">🚪</span>
+            <span class="pmenu-label">Logout</span>
+          </div>
+        </div>
+        <p class="profile-version">AdBuy v1.0.0 (Demo) • © 2026 AdBuy</p>
+      </div>
+
+      <!-- ══════════ PAGE: ORDERS ══════════ -->
+      <div class="page" id="page-orders">
+        <div class="detail-header">
+          <button class="back-btn" onclick="goBack()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="detail-header-title">My Orders</span>
+        </div>
+        <div class="orders-filter-row">
+          <button class="filter-btn active-filter">All</button>
+          <button class="filter-btn">Active</button>
+          <button class="filter-btn">Delivered</button>
+          <button class="filter-btn">Cancelled</button>
+        </div>
+        <div class="orders-page-list">
+          <div class="order-card">
+            <div class="order-card-header">
+              <span class="order-num">#ORD-2026-00142</span>
+              <span class="order-status status-new">New</span>
+            </div>
+            <div class="order-card-body">
+              <img src="assets/images/product1.png" alt="Product" class="order-card-img"/>
+              <div class="order-card-info">
+                <h4>Summer Kurta Set</h4>
+                <p class="order-seller">@StyleByPriya ✓</p>
+                <p class="order-meta-line">Size: S · Qty: 1</p>
+                <span class="order-price-lg">₹899</span>
+              </div>
+            </div>
+            <div class="order-card-footer">
+              <span class="order-date">Order placed: 16 Jul 2026</span>
+              <button class="btn-track" onclick="showToast('Tracking: Dispatched from Mumbai!')">Track Order</button>
+            </div>
+          </div>
+          <div class="order-card">
+            <div class="order-card-header">
+              <span class="order-num">#ORD-2026-00139</span>
+              <span class="order-status status-shipped">Shipped</span>
+            </div>
+            <div class="order-card-body">
+              <img src="assets/images/product3.png" alt="Product" class="order-card-img"/>
+              <div class="order-card-info">
+                <h4>Embroidered Handbag</h4>
+                <p class="order-seller">@AccessoriesHub ✓</p>
+                <p class="order-meta-line">Color: Multicolor · Qty: 1</p>
+                <span class="order-price-lg">₹1,299</span>
+              </div>
+            </div>
+            <div class="order-card-footer">
+              <span class="order-date">Order placed: 14 Jul 2026</span>
+              <button class="btn-track" onclick="showToast('Tracking: Out for delivery!')">Track Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end pages-container -->
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="bottom-nav-btn active-nav" onclick="navigate('home')" id="bnav-home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-btn" onclick="navigate('feed')" id="bnav-feed">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+        <span>Videos</span>
+      </button>
+      <button class="bottom-nav-btn bottom-nav-center" onclick="navigate('shop')" id="bnav-shop">
+        <div class="center-btn-inner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <span>Shop</span>
+      </button>
+      <button class="bottom-nav-btn" onclick="navigate('sellerDash')" id="bnav-sellerDash">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Sell</span>
+      </button>
+      <button class="bottom-nav-btn" onclick="navigate('profile')" id="bnav-profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+  </div><!-- end app -->
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal-overlay" id="order-success-modal">
+    <div class="modal">
+      <div class="modal-success-icon">🎉</div>
+      <h3 class="modal-title">Order Placed!</h3>
+      <p class="modal-desc">Your order #ORD-2026-00143 has been placed successfully. You'll receive an update shortly.</p>
+      <button class="btn-primary" onclick="closeModal();navigate('orders')">Track Order</button>
+      <button class="btn-outline modal-continue" onclick="closeModal();navigate('home')">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdBuy – Login & Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    /* In auth.html, auth-wrapper is the main view */
+    .auth-wrapper {
+      position: static;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ───────────── AUTH SCREENS ───────────── -->
+  <div id="auth-wrapper" class="auth-wrapper">
+
+    <!-- ONBOARDING CAROUSEL -->
+    <div id="auth-onboarding" class="auth-screen">
+      <div class="onboard-slides" id="onboard-slides">
+
+        <!-- Slide 1 -->
+        <div class="onboard-slide">
+          <div class="onboard-art onboard-art-1">
+            <div class="onboard-circle c1"></div>
+            <div class="onboard-circle c2"></div>
+            <div class="onboard-img-wrap">
+              <img src="assets/images/product1.png" alt="Shop Fashion" class="onboard-img" />
+            </div>
+            <div class="floating-badge fb1">🎬 Video Shopping</div>
+            <div class="floating-badge fb2">✓ Verified Sellers</div>
+          </div>
+          <div class="onboard-text">
+            <h2 class="onboard-title">Discover Fashion<br/><span class="onboard-highlight">Through Videos</span></h2>
+            <p class="onboard-desc">Watch real seller videos, see products in action, and shop with complete confidence.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="onboard-slide">
+          <div class="onboard-art onboard-art-2">
+            <div class="onboard-circle c1"></div>
+            <div class="onboard-circle c2"></div>
+            <div class="onboard-img-wrap">
+              <img src="assets/images/seller.png" alt="Verified Sellers" class="onboard-img" />
+            </div>
+            <div class="floating-badge fb1">📍 Local Boutiques</div>
+            <div class="floating-badge fb2">⭐ 4.8 Rating</div>
+          </div>
+          <div class="onboard-text">
+            <h2 class="onboard-title">Shop from<br/><span class="onboard-highlight">Verified Sellers</span></h2>
+            <p class="onboard-desc">Trusted local fashion sellers — boutiques, clothing stores & accessory shops across India.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="onboard-slide">
+          <div class="onboard-art onboard-art-3">
+            <div class="onboard-circle c1"></div>
+            <div class="onboard-circle c2"></div>
+            <div class="onboard-img-wrap">
+              <img src="assets/images/product4.png" alt="Best Prices" class="onboard-img" />
+            </div>
+            <div class="floating-badge fb1">💰 Best Prices</div>
+            <div class="floating-badge fb2">🚀 Fast Delivery</div>
+          </div>
+          <div class="onboard-text">
+            <h2 class="onboard-title">Best Deals,<br/><span class="onboard-highlight">Guaranteed</span></h2>
+            <p class="onboard-desc">Unbeatable prices, fast delivery and easy returns. Fashion that fits your budget!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dots -->
+      <div class="onboard-dots" id="onboard-dots">
+        <span class="dot active-dot" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+      </div>
+
+      <!-- Actions -->
+      <div class="onboard-actions">
+        <button class="btn-primary onboard-btn" id="onboard-next-btn" onclick="onboardNext()">Next →</button>
+        <button class="onboard-skip" id="onboard-skip-btn" onclick="showAuth('login')">Skip</button>
+      </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="auth-login" class="auth-screen hidden">
+      <div class="auth-logo-bar">
+        <div class="auth-logo-icon">
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="18" fill="url(#authgrad)"/>
+            <path d="M18 20h10l4 14 4-9h10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="44" cy="42" r="7" fill="white" opacity="0.9"/>
+            <polygon points="41.5,38.5 41.5,45.5 48,42" fill="#0ea5e9"/>
+            <defs>
+              <linearGradient id="authgrad" x1="0" y1="0" x2="64" y2="64">
+                <stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="auth-logo-text">AdBuy</span>
+      </div>
+
+      <div class="auth-card">
+        <h1 class="auth-title">Welcome Back! 👋</h1>
+        <p class="auth-subtitle">Enter your mobile number to continue</p>
+
+        <div class="auth-field-group">
+          <label class="auth-label">Mobile Number</label>
+          <div class="phone-input-wrap">
+            <div class="country-code">
+              <span class="flag">🇮🇳</span>
+              <span>+91</span>
+            </div>
+            <input
+              type="tel"
+              id="phone-input"
+              class="auth-input phone-input"
+              placeholder="Enter 10-digit number"
+              maxlength="10"
+              inputmode="numeric"
+              oninput="handlePhoneInput(this)"
+            />
+          </div>
+          <p class="auth-hint">We'll send a 6-digit OTP to verify</p>
+        </div>
+
+        <button class="btn-auth" id="send-otp-btn" onclick="sendOTP()" disabled>
+          Send OTP
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="auth-divider"><span>or continue as</span></div>
+
+        <button class="btn-guest" onclick="loginAsGuest()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Continue as Guest
+        </button>
+
+        <p class="auth-terms">By continuing, you agree to AdBuy's <a href="#" onclick="event.preventDefault()">Terms of Service</a> &amp; <a href="#" onclick="event.preventDefault()">Privacy Policy</a></p>
+      </div>
+    </div>
+
+    <!-- OTP SCREEN -->
+    <div id="auth-otp" class="auth-screen hidden">
+      <div class="auth-back-bar">
+        <button class="auth-back-btn" onclick="showAuth('login')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-otp-hero">
+        <div class="otp-icon-wrap">
+          <span class="otp-icon">📱</span>
+        </div>
+        <h1 class="auth-title">OTP Sent!</h1>
+        <p class="auth-subtitle">Enter the 6-digit code sent to<br/><strong id="otp-phone-display">+91 98765 43210</strong></p>
+      </div>
+
+      <div class="otp-boxes" id="otp-boxes">
+        <input class="otp-box" type="text" maxlength="1" inputmode="numeric" id="otp0" oninput="otpInput(this,0)" onkeydown="otpKeydown(event,0)" />
+        <input class="otp-box" type="text" maxlength="1" inputmode="numeric" id="otp1" oninput="otpInput(this,1)" onkeydown="otpKeydown(event,1)" />
+        <input class="otp-box" type="text" maxlength="1" inputmode="numeric" id="otp2" oninput="otpInput(this,2)" onkeydown="otpKeydown(event,2)" />
+        <input class="otp-box" type="text" maxlength="1" inputmode="numeric" id="otp3" oninput="otpInput(this,3)" onkeydown="otpKeydown(event,3)" />
+        <input class="otp-box" type="text" maxlength="1" inputmode="numeric" id="otp4" oninput="otpInput(this,4)" onkeydown="otpKeydown(event,4)" />
+        <input class="otp-box" type="text" maxlength="1" inputmode="numeric" id="otp5" oninput="otpInput(this,5)" onkeydown="otpKeydown(event,5)" />
+      </div>
+
+      <div class="otp-hint-row">
+        <span class="otp-timer" id="otp-timer">Resend in 30s</span>
+        <button class="otp-resend" id="otp-resend-btn" onclick="resendOTP()" disabled>Resend OTP</button>
+      </div>
+
+      <button class="btn-auth" id="verify-otp-btn" onclick="verifyOTP()" disabled>Verify OTP</button>
+
+      <p class="auth-demo-note">💡 Demo: Enter any 6 digits to verify</p>
+    </div>
+
+    <!-- REGISTRATION SCREEN -->
+    <div id="auth-register" class="auth-screen hidden">
+      <div class="auth-back-bar">
+        <button class="auth-back-btn" onclick="showAuth('otp')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-card register-card">
+        <div class="register-avatar-wrap">
+          <div class="register-avatar" id="register-avatar">👤</div>
+          <button class="avatar-edit-btn" onclick="showToastAuth('Photo upload coming soon!')">📷</button>
+        </div>
+
+        <h1 class="auth-title">Create Your Account</h1>
+        <p class="auth-subtitle">Just a few details to get started</p>
+
+        <div class="auth-field-group">
+          <label class="auth-label">Full Name *</label>
+          <input type="text" id="reg-name" class="auth-input" placeholder="Enter your full name" oninput="updateRegisterAvatar()" />
+        </div>
+
+        <div class="auth-field-group">
+          <label class="auth-label">Email (Optional)</label>
+          <input type="email" id="reg-email" class="auth-input" placeholder="you@example.com" />
+        </div>
+
+        <div class="auth-field-group">
+          <label class="auth-label">I want to</label>
+          <div class="role-selector">
+            <label class="role-option selected-role" id="role-buyer">
+              <input type="radio" name="role" value="buyer" checked onchange="selectRole('buyer')" />
+              <span class="role-icon">🛍️</span>
+              <div>
+                <span class="role-title">Buy Fashion</span>
+                <span class="role-desc">Shop from local sellers</span>
+              </div>
+            </label>
+            <label class="role-option" id="role-seller">
+              <input type="radio" name="role" value="seller" onchange="selectRole('seller')" />
+              <span class="role-icon">🏪</span>
+              <div>
+                <span class="role-title">Sell Fashion</span>
+                <span class="role-desc">List your products</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn-auth" id="register-btn" onclick="completeRegistration()">Create Account 🎉</button>
+      </div>
+    </div>
+
+  </div><!-- end auth-wrapper -->
+
+  <!-- Include only auth specific logic here -->
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdBuy – Seller Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MAIN APP -->
+  <div id="app" class="app">
+
+    <!-- TOP NAV BAR -->
+    <nav class="top-nav" id="top-nav">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="url(#navgrad)"/>
+            <path d="M18 20h10l4 14 4-9h10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="44" cy="42" r="7" fill="white" opacity="0.9"/>
+            <polygon points="41.5,38.5 41.5,45.5 48,42" fill="#0ea5e9"/>
+            <defs>
+              <linearGradient id="navgrad" x1="0" y1="0" x2="64" y2="64">
+                <stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="nav-title">AdBuy Seller</span>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="showToast('Notifications loading...')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge">2</span>
+        </button>
+        <button class="nav-avatar" onclick="showLogoutDialog()">SP</button>
+      </div>
+    </nav>
+
+    <!-- CONTENT AREA -->
+    <main class="content" id="main-content">
+      <div class="page active" id="page-sellerDash">
+        <div class="seller-dash-header">
+          <div class="seller-dash-welcome">
+            <div>
+              <p class="dash-hello">Good morning 👋</p>
+              <h2 class="dash-seller-name" id="seller-name">StyleByPriya</h2>
+            </div>
+            <div class="dash-avatar" id="seller-avatar">SP</div>
+          </div>
+        </div>
+        <div class="dash-content">
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-blue">
+              <div class="kpi-icon">💰</div>
+              <div class="kpi-data">
+                <span class="kpi-value">₹84,200</span>
+                <span class="kpi-label">This Month</span>
+                <span class="kpi-trend trend-up">↑ 12%</span>
+              </div>
+            </div>
+            <div class="kpi-card kpi-purple">
+              <div class="kpi-icon">📦</div>
+              <div class="kpi-data">
+                <span class="kpi-value">142</span>
+                <span class="kpi-label">Orders</span>
+                <span class="kpi-trend trend-up">↑ 8%</span>
+              </div>
+            </div>
+            <div class="kpi-card kpi-green">
+              <div class="kpi-icon">👀</div>
+              <div class="kpi-data">
+                <span class="kpi-value">24.1K</span>
+                <span class="kpi-label">Views</span>
+                <span class="kpi-trend trend-up">↑ 34%</span>
+              </div>
+            </div>
+            <div class="kpi-card kpi-orange">
+              <div class="kpi-icon">⭐</div>
+              <div class="kpi-data">
+                <span class="kpi-value">4.8</span>
+                <span class="kpi-label">Rating</span>
+                <span class="kpi-trend">124 reviews</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Products -->
+          <div class="dash-section">
+            <div class="section-header">
+              <h3 class="dash-section-title">Top Products</h3>
+              <button class="see-all">View All</button>
+            </div>
+            <div class="top-products-scroll" style="display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; margin-top:12px;">
+              <div class="top-product-card" style="min-width:140px; background:white; border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm);">
+                <img src="assets/images/product1.png" style="width:100%; height:120px; object-fit:cover;" />
+                <div style="padding:10px;">
+                  <p style="font-weight:600; font-size:0.85rem; margin:0 0 4px;">Summer Kurta</p>
+                  <p style="color:var(--success); font-size:0.75rem; font-weight:700;">₹899 <span style="color:var(--text-muted); font-weight:normal;">• 42 Sales</span></p>
+                </div>
+              </div>
+              <div class="top-product-card" style="min-width:140px; background:white; border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm);">
+                <img src="assets/images/product2.png" style="width:100%; height:120px; object-fit:cover;" />
+                <div style="padding:10px;">
+                  <p style="font-weight:600; font-size:0.85rem; margin:0 0 4px;">Blue Denim Jacket</p>
+                  <p style="color:var(--success); font-size:0.75rem; font-weight:700;">₹1,499 <span style="color:var(--text-muted); font-weight:normal;">• 28 Sales</span></p>
+                </div>
+              </div>
+              <div class="top-product-card" style="min-width:140px; background:white; border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm);">
+                <img src="assets/images/product3.png" style="width:100%; height:120px; object-fit:cover;" />
+                <div style="padding:10px;">
+                  <p style="font-weight:600; font-size:0.85rem; margin:0 0 4px;">Embroidered Bag</p>
+                  <p style="color:var(--success); font-size:0.75rem; font-weight:700;">₹1,299 <span style="color:var(--text-muted); font-weight:normal;">• 15 Sales</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Chart Placeholder -->
+          <div class="dash-section">
+            <h3 class="dash-section-title">Weekly Performance</h3>
+            <div style="margin-top:12px; background:white; padding:16px; border-radius:12px; box-shadow:var(--shadow-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; height:120px; padding-top:20px; border-bottom:1px solid var(--border);">
+                <div style="width:12%; background:var(--primary-light); height:40%; border-radius:4px 4px 0 0;"></div>
+                <div style="width:12%; background:var(--primary-light); height:60%; border-radius:4px 4px 0 0;"></div>
+                <div style="width:12%; background:var(--primary-light); height:50%; border-radius:4px 4px 0 0;"></div>
+                <div style="width:12%; background:var(--primary); height:90%; border-radius:4px 4px 0 0;"></div>
+                <div style="width:12%; background:var(--primary-light); height:70%; border-radius:4px 4px 0 0;"></div>
+                <div style="width:12%; background:var(--primary-light); height:85%; border-radius:4px 4px 0 0;"></div>
+                <div style="width:12%; background:var(--primary-light); height:100%; border-radius:4px 4px 0 0;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.7rem; color:var(--text-muted); font-weight:600;">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders -->
+          <div class="dash-section">
+            <div class="section-header">
+              <h3 class="dash-section-title">Recent Orders</h3>
+              <button class="see-all">View All</button>
+            </div>
+            <div class="orders-list">
+              <div class="order-row">
+                <div class="order-img-wrap">
+                  <img src="assets/images/product1.png" alt="Order" class="order-img"/>
+                </div>
+                <div class="order-info">
+                  <p class="order-name">Summer Kurta Set</p>
+                  <p class="order-meta">#ORD-2026-00142 · Mumbai</p>
+                </div>
+                <div class="order-right">
+                  <span class="order-price">₹899</span>
+                  <span class="order-status status-new">New</span>
+                </div>
+              </div>
+              <div class="order-row">
+                <div class="order-img-wrap">
+                  <img src="assets/images/product4.png" alt="Order" class="order-img"/>
+                </div>
+                <div class="order-info">
+                  <p class="order-name">Bridal Lehenga Choli</p>
+                  <p class="order-meta">#ORD-2026-00141 · Pune</p>
+                </div>
+                <div class="order-right">
+                  <span class="order-price">₹5,999</span>
+                  <span class="order-status status-processing">Packing</span>
+                </div>
+              </div>
+              <div class="order-row">
+                <div class="order-img-wrap">
+                  <img src="assets/images/product2.png" alt="Order" class="order-img"/>
+                </div>
+                <div class="order-info">
+                  <p class="order-name">Blue Denim Jacket</p>
+                  <p class="order-meta">#ORD-2026-00140 · Delhi</p>
+                </div>
+                <div class="order-right">
+                  <span class="order-price">₹1,499</span>
+                  <span class="order-status status-processing" style="background:#e0f2fe;color:#0369a1;">Ready</span>
+                </div>
+              </div>
+              <div class="order-row">
+                <div class="order-img-wrap">
+                  <img src="assets/images/product3.png" alt="Order" class="order-img"/>
+                </div>
+                <div class="order-info">
+                  <p class="order-name">Embroidered Bag</p>
+                  <p class="order-meta">#ORD-2026-00139 · Bangalore</p>
+                </div>
+                <div class="order-right">
+                  <span class="order-price">₹1,299</span>
+                  <span class="order-status status-shipped" style="background:#dcfce7;color:#166534;">Shipped</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="dash-section">
+            <h3 class="dash-section-title">Quick Actions</h3>
+            <div class="quick-actions">
+              <button class="quick-action-btn" onclick="showToast('Upload Product launched!')">
+                <span class="qa-icon">📸</span>
+                <span>Upload Product</span>
+              </button>
+              <button class="quick-action-btn" onclick="showToast('Go Live feature coming soon!')">
+                <span class="qa-icon">🎬</span>
+                <span>Add Video</span>
+              </button>
+              <button class="quick-action-btn" onclick="showToast('Subscription plans loading...')">
+                <span class="qa-icon">⚡</span>
+                <span>Boost Listing</span>
+              </button>
+              <button class="quick-action-btn" onclick="showToast('Analytics loading...')">
+                <span class="qa-icon">📊</span>
+                <span>Analytics</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Subscription Banner -->
+          <div class="subscription-banner">
+            <div class="sub-content">
+              <span class="sub-badge">⚡ PRO</span>
+              <h4 class="sub-title">Upgrade to Pro Seller</h4>
+              <p class="sub-desc">Get priority listing, unlimited videos & ad boost!</p>
+              <button class="btn-sub" onclick="showToast('Subscription plans coming soon!')">Upgrade Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV (SELLER) -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-btn active">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="bottom-nav-btn" onclick="showToast('Products page loading...')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        <span>Products</span>
+      </button>
+      <button class="bottom-nav-btn" onclick="showToast('Orders page loading...')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        <span>Orders</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loggedIn = sessionStorage.getItem('adbuy_logged_in');
+      const role = sessionStorage.getItem('adbuy_role');
+      if (!loggedIn || role !== 'seller') {
+        window.location.href = 'auth.html';
+      }
+      
+      const userName = sessionStorage.getItem('adbuy_user_name');
+      if (userName) {
+        document.getElementById('seller-name').textContent = userName;
+        const initials = userName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+        document.getElementById('seller-avatar').textContent = initials;
+        document.querySelector('.nav-avatar').textContent = initials;
+      }
+    });
+
+    function showToast(message) {
+      let toast = document.getElementById('toast-el');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-el';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function showLogoutDialog() {
+      if (confirm('Are you sure you want to logout?')) {
+        sessionStorage.removeItem('adbuy_logged_in');
+        sessionStorage.removeItem('adbuy_user_name');
+        sessionStorage.removeItem('adbuy_role');
+        window.location.href = 'auth.html';
+      }
+    }
+  </script>
+</body>
+</html>
