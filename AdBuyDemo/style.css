@@ -112,7 +112,7 @@ body {
   border: none; background: transparent; outline: none; font-size: .9rem;
   font-family: inherit; color: var(--text-primary); width: 100%;
 }
-.nav-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.nav-actions { display: flex; gap: 4px; flex-shrink: 0; margin-left: auto; }
 .nav-btn {
   width: 40px; height: 40px; border-radius: 50%; border: none;
   background: transparent; cursor: pointer; position: relative;
@@ -825,7 +825,6 @@ body {
 }
 @media (min-width: 768px) {
   body { max-width: 480px; margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,.15); min-height: 100vh; }
-  .top-nav, .bottom-nav { max-width: 480px; left: 50%; transform: translateX(-50%); }
-  .bottom-nav { right: auto; width: 480px; }
+  .bottom-nav { max-width: 480px; left: 50%; transform: translateX(-50%); right: auto; width: 480px; }
   .modal-overlay { max-width: 480px; left: 50%; transform: translateX(-50%); right: auto; width: 480px; }
 }
